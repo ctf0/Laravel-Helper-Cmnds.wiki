@@ -8,7 +8,7 @@
 >  - File::put(storage_path('logs/laravel.log'), '');
 >  - php artisan auth:clear-resets `if the table was migrated`
 
-* an event gets fired when this command has finished, incase you want to add run something else after it and you can hook into it through 
+* an event gets fired when this command has finished incase you want to run something else after it, and you can hook into it through 
     ```php
     // app/Providers/EventServiceProvider.php
     public function boot()
