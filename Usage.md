@@ -8,6 +8,19 @@
 >  - File::put(storage_path('logs/laravel.log'), '');
 >  - php artisan auth:clear-resets `if the table was migrated`
 
+* an event gets fired when this command has finished, incase you want to add run something else after it and you can hook into it through 
+    ```php
+    // app/Providers/EventServiceProvider.php
+    public function boot()
+    {
+        parent::boot();
+
+        Event::listen('clearAll.done', function () {
+            // any other cmnds you want to run
+        });
+    }
+    ```
+
 2- ex:finetune
 >  - php artisan optimize
 >  - php artisan config:cache
